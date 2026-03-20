@@ -132,8 +132,29 @@ color:white;
 border-radius:50%;
 padding:3px 7px;
 }
+.cerrar{
+background:red;
+margin-top:10px;
+}
 
-/* MODAL IMAGEN */
+/* VIDEOS */
+.videos{
+padding:30px;
+text-align:center;
+}
+.carrusel{
+display:flex;
+overflow-x:auto;
+gap:20px;
+scroll-snap-type:x mandatory;
+}
+.carrusel video{
+width:250px;
+border-radius:15px;
+scroll-snap-align:center;
+}
+
+/* MODAL */
 .modal{
 display:none;
 position:fixed;
@@ -185,6 +206,7 @@ color:white;
 <nav>
 <a href="#inicio">Inicio</a>
 <a href="#productos">Productos</a>
+<a href="#videos">Videos</a>
 <a href="#qr">QR</a>
 <a href="#contacto">Contacto</a>
 </nav>
@@ -238,6 +260,19 @@ color:white;
 
 </section>
 
+<!-- VIDEOS -->
+<section class="videos" id="videos">
+<h2>Videos 🎥</h2>
+<div class="carrusel">
+<video autoplay muted loop controls src="https://i.imgur.com/kgjcorP.mp4"></video>
+<video autoplay muted loop controls src="https://i.imgur.com/VUASwnU.mp4"></video>
+<video autoplay muted loop controls src="https://i.imgur.com/lmL0GSd.mp4"></video>
+<video autoplay muted loop controls src="https://i.imgur.com/YAIxjTX.mp4"></video>
+<video autoplay muted loop controls src="https://i.imgur.com/JGTZ2gF.mp4"></video>
+<video autoplay muted loop controls src="https://i.imgur.com/C3M2xW0.mp4"></video>
+</div>
+</section>
+
 <!-- CARRITO -->
 <div class="btn-carrito" onclick="toggleCarrito()">🛒
 <span class="contador" id="contador">0</span>
@@ -248,6 +283,7 @@ color:white;
 <div id="lista"></div>
 <p>Total: $<span id="total">0</span></p>
 <button onclick="comprar()">Comprar</button>
+<button class="cerrar" onclick="toggleCarrito()">Cerrar</button>
 </div>
 
 <!-- MODAL -->
@@ -320,7 +356,6 @@ mensaje+=`Total: $${total}`;
 window.open(`https://wa.me/573212642907?text=${mensaje}`);
 }
 
-/* MODAL */
 function verImg(src){
 document.getElementById("modal").classList.add("active");
 document.getElementById("imgGrande").src=src;
